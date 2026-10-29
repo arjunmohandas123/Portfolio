@@ -25,6 +25,22 @@
   font-size:13px;font-weight:600;color:var(--blue);
   margin-top:14px;
 }
+
+/* ── Certifications ── */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.cert-card{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.cert-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cert-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--blue-lt)}
+.cert-icon.gold{background:var(--gold-lt)}
+.cert-icon.green{background:var(--green-lt)}
+.cert-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;margin-top:4px}
+.cert-name{font-size:15px;font-weight:600;color:var(--text);line-height:1.4}
+.cert-issuer{font-size:13px;color:var(--blue);font-weight:500}
+.cert-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cert-id{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--muted);margin-top:auto;padding-top:10px;border-top:1px solid var(--off);overflow-wrap:anywhere}
+.cert-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.cert-head .sec-heading{margin-bottom:0}
+.cert-head .sec-sub{margin:6px 0 0;font-size:15px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -54,8 +70,8 @@
 <div class="page-band">
   <div class="page-band-inner">
     <div class="band-eyebrow">Academic Background</div>
-    <h1>Education & Honours</h1>
-    <p>MSc at Leibniz Universität Hannover · B.Tech (Hons) from APJ Abdul Kalam Technological University · IEEE Published researcher.</p>
+    <h1>Education, Honours & Certifications</h1>
+    <p>MSc at Leibniz Universität Hannover · B.Tech (Hons) from APJ Abdul Kalam Technological University · IEEE Published researcher · 10 professional certifications.</p>
   </div>
 </div>
 
@@ -75,7 +91,7 @@
           <div class="tl-loc">📍 Hannover, Germany</div>
           <ul class="tl-list">
             <li>Specialisation in robotics, automation, AI integration, and intelligent mechatronic systems</li>
-            <li>Key project: Implemented six Kalman filter variants for 3D robot state estimation at the Geodätisches Institut</li>
+            <li>Key project: Implemented six recursive Bayesian filters (KF, EKF, IEKF, UKF, EnKF, PF) for 3D robot state estimation at the Geodätisches Institut — <a href="projects.html" style="color:var(--blue)">see project</a></li>
             <li>Research areas: computer vision, ROS2, embedded systems, sensor fusion, SLAM</li>
           </ul>
           <div style="margin-top:18px">
@@ -135,14 +151,113 @@
   </div>
 </section>
 
+<!-- Certifications -->
+<section class="section" style="background:var(--off);border-top:1px solid var(--border)">
+  <div class="shell">
+    <div class="cert-head">
+      <div>
+        <div class="sec-eyebrow">LICENSES &amp; CERTIFICATIONS</div>
+        <h2 class="sec-heading">Certifications</h2>
+        <p class="sec-sub">Robotics, automation, cloud, Python, and German-language credentials.</p>
+      </div>
+      <a href="https://www.linkedin.com/in/arjun-m123/details/certifications/" target="_blank" rel="noopener" class="btn btn-ghost">Verify on LinkedIn ↗</a>
+    </div>
+
+    <div class="cert-grid">
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon gold">🇩🇪</div><div class="cert-date">Jun 2026</div></div>
+        <div class="cert-name">Goethe-Zertifikat B1</div>
+        <div class="cert-issuer">Goethe-Institut e.V.</div>
+        <div class="cert-skills"><span class="tl-tag">German B1</span></div>
+        <div class="cert-id">ID 2034-AB1A-0002873065</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon">🖼️</div><div class="cert-date">Mar 2026</div></div>
+        <div class="cert-name">Introduction to Image Processing</div>
+        <div class="cert-issuer">MathWorks</div>
+        <div class="cert-skills"><span class="tl-tag">Image Processing</span><span class="tl-tag">MATLAB</span></div>
+        <div class="cert-id">ID 41YDJW225UCL</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon">🚗</div><div class="cert-date">Apr 2024</div></div>
+        <div class="cert-name">Wheeled Mobile Robots</div>
+        <div class="cert-issuer">NPTEL</div>
+        <div class="cert-skills"><span class="tl-tag">Kinematics</span><span class="tl-tag">Sensors</span><span class="tl-tag">Mobile Robotics</span></div>
+        <div class="cert-id">ID NPTEL24ME67S548100340</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon">⚙️</div><div class="cert-date">Nov 2023</div></div>
+        <div class="cert-name">Automation in Production Systems and Management</div>
+        <div class="cert-issuer">NPTEL</div>
+        <div class="cert-skills"><span class="tl-tag">Automation</span><span class="tl-tag">FMEA</span></div>
+        <div class="cert-id">ID NPTEL23MG89S835301358</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon green">☁️</div><div class="cert-date">Nov 2023</div></div>
+        <div class="cert-name">Preparing for Google Cloud Certification: Cloud Engineer Specialization</div>
+        <div class="cert-issuer">Coursera · Google Cloud</div>
+        <div class="cert-skills"><span class="tl-tag">Cloud Storage</span><span class="tl-tag">MySQL</span><span class="tl-tag">GCP</span></div>
+        <div class="cert-id">ID ELBSHEE233J3</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon green">☁️</div><div class="cert-date">Nov 2023</div></div>
+        <div class="cert-name">Essential Google Cloud Infrastructure: Foundation</div>
+        <div class="cert-issuer">Coursera · Google Cloud</div>
+        <div class="cert-skills"><span class="tl-tag">GCP</span><span class="tl-tag">Infrastructure</span></div>
+        <div class="cert-id">ID 54WLVSHH3L4Y</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon green">☁️</div><div class="cert-date">Nov 2023</div></div>
+        <div class="cert-name">Google Cloud Fundamentals: Core Infrastructure</div>
+        <div class="cert-issuer">Coursera · Google Cloud</div>
+        <div class="cert-skills"><span class="tl-tag">GCP</span><span class="tl-tag">Core Infrastructure</span></div>
+        <div class="cert-id">ID PKMCWNZ925A9</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon">🐍</div><div class="cert-date">Aug 2023</div></div>
+        <div class="cert-name">Google IT Automation with Python</div>
+        <div class="cert-issuer">Coursera · Google</div>
+        <div class="cert-skills"><span class="tl-tag">Python</span><span class="tl-tag">Automation</span></div>
+        <div class="cert-id">ID BHDB8ZLDUXHP</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon">🐍</div><div class="cert-date">Jul 2023</div></div>
+        <div class="cert-name">Using Python to Interact with the Operating System</div>
+        <div class="cert-issuer">Coursera · Google</div>
+        <div class="cert-skills"><span class="tl-tag">Python</span><span class="tl-tag">Linux</span></div>
+        <div class="cert-id">ID BLPHE46SV2XR</div>
+      </div>
+
+      <div class="card cert-card">
+        <div class="cert-top"><div class="cert-icon gold">🦾</div><div class="cert-date">May 2023</div></div>
+        <div class="cert-name">Industrial Robots</div>
+        <div class="cert-issuer">Centre of Excellence in Manufacturing, NIT Tiruchirappalli</div>
+        <div class="cert-skills"><span class="tl-tag">KUKA Robot Programming</span><span class="tl-tag">Industrial Robotics</span></div>
+        <div class="cert-id">ID NITT/CoEM/2023-24/SDP01/10</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="foot-logo">Arjun <span>M.</span></div>
   <div class="foot-links">
     <a href="https://www.linkedin.com/in/arjun-m123/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/arjunmohandas123" target="_blank" rel="noopener">GitHub</a>
     <a href="mailto:arjunmohandas18@gmail.com">Email</a>
     <a href="https://doi.org/10.1109/ICKECS61492.2024.10616915" target="_blank" rel="noopener">IEEE Paper</a>
   </div>
-  <p class="foot-copy">© 2025 Arjun Mohandas · Hannover, Germany</p>
+  <p class="foot-copy">© 2026 Arjun Mohandas · Hannover, Germany</p>
 </footer>
 <script src="shared.js"></script>
 </body>

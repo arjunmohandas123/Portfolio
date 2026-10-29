@@ -140,6 +140,65 @@
   color: #fff;
 }
 
+/* Project media (screenshots / figures) */
+.proj-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.proj-media figure {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--off);
+}
+.proj-media img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .3s;
+}
+.proj-media figure:hover img { transform: scale(1.02); }
+.proj-media figcaption {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  color: var(--muted);
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+/* Inline SVG diagram used when a project has no photo yet */
+.proj-diagram {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--off);
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  overflow-x: auto;
+}
+.proj-diagram svg { width: 100%; height: auto; min-width: 560px; display: block; }
+
+.proj-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 18px;
+  background: var(--text);
+  border: 1px solid var(--text);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  transition: all .2s;
+}
+.repo-link:hover { background: var(--blue); border-color: var(--blue); }
+.repo-link svg { width: 15px; height: 15px; fill: currentColor; }
+
 .proj-accent-green {
   border-left: 3px solid var(--green);
 }
@@ -239,8 +298,10 @@
     <h1>Featured Projects</h1>
 
     <p>
-      Robotics, autonomous systems, and embedded engineering —
-      from IEEE-published research to industry-funded cobot systems.
+      Six projects across robotics, state estimation, speech AI, and embedded
+      engineering — from IEEE-published research to industry-funded cobot systems.
+      Source code for the recent work is on
+      <a href="https://github.com/arjunmohandas123" target="_blank" rel="noopener" style="color:var(--blue);font-weight:500">GitHub ↗</a>.
     </p>
   </div>
 </div>
@@ -250,13 +311,216 @@
 <section class="section">
 <div class="shell">
 
-  <!-- PROJECT 01: AUTONOMOUS VACUUM ROBOT -->
+
+  <!-- PROJECT 01: NLP TEST PIPELINE (GitHub) -->
+
+  <div class="card proj-card proj-accent-blue">
+
+    <div class="proj-header">
+      <div class="proj-num">01</div>
+      <div class="proj-head-text">
+        <div class="proj-title">
+          Voice-Command Front-End Test Pipeline for Robot / NLP Systems
+        </div>
+        <div class="proj-sub">
+          Personal Project · 2026 · Open Source
+        </div>
+        <div class="proj-badges">
+          <span class="badge badge-blue">Speech AI</span>
+          <span class="badge badge-gray">CPU-only · Privacy-first</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-divider"></div>
+
+    <div class="proj-diagram" aria-label="Pipeline: microphone capture, energy VAD, DeepFilterNet denoising, speaker verification gate, Whisper ASR, confidence gate, NLP intent logic">
+      <svg viewBox="0 0 980 120" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8892a4"/></marker></defs>
+        <g font-size="12.5" text-anchor="middle">
+          <rect x="6" y="34" width="118" height="52" rx="9" fill="#fff" stroke="#e4e7f0"/><text x="65" y="56" fill="#1a1f2e" font-weight="600">Mic capture</text><text x="65" y="74" fill="#8892a4" font-size="11">sounddevice</text>
+          <rect x="146" y="34" width="118" height="52" rx="9" fill="#fff" stroke="#e4e7f0"/><text x="205" y="56" fill="#1a1f2e" font-weight="600">Energy VAD</text><text x="205" y="74" fill="#8892a4" font-size="11">start / stop</text>
+          <rect x="286" y="34" width="118" height="52" rx="9" fill="#fff" stroke="#e4e7f0"/><text x="345" y="56" fill="#1a1f2e" font-weight="600">Denoise</text><text x="345" y="74" fill="#8892a4" font-size="11">DeepFilterNet</text>
+          <rect x="426" y="34" width="128" height="52" rx="9" fill="#eef1fd" stroke="#2353e8"/><text x="490" y="56" fill="#2353e8" font-weight="600">Speaker gate</text><text x="490" y="74" fill="#2353e8" font-size="11">ECAPA-TDNN · cosine</text>
+          <rect x="576" y="34" width="118" height="52" rx="9" fill="#fff" stroke="#e4e7f0"/><text x="635" y="56" fill="#1a1f2e" font-weight="600">Whisper ASR</text><text x="635" y="74" fill="#8892a4" font-size="11">transcript</text>
+          <rect x="716" y="34" width="128" height="52" rx="9" fill="#eef1fd" stroke="#2353e8"/><text x="780" y="56" fill="#2353e8" font-weight="600">Confidence gate</text><text x="780" y="74" fill="#2353e8" font-size="11">avg log-prob</text>
+          <rect x="866" y="34" width="108" height="52" rx="9" fill="#f0fdf4" stroke="#16a34a"/><text x="920" y="56" fill="#16a34a" font-weight="600">NLP / robot</text><text x="920" y="74" fill="#16a34a" font-size="11">intent · action</text>
+        </g>
+        <g stroke="#8892a4" stroke-width="1.5" marker-end="url(#arr)">
+          <line x1="124" y1="60" x2="144" y2="60"/><line x1="264" y1="60" x2="284" y2="60"/><line x1="404" y1="60" x2="424" y2="60"/>
+          <line x1="554" y1="60" x2="574" y2="60"/><line x1="694" y1="60" x2="714" y2="60"/><line x1="844" y1="60" x2="864" y2="60"/>
+        </g>
+        <g font-size="10.5" fill="#b45309" text-anchor="middle" font-family="DM Mono, monospace">
+          <text x="490" y="106">reject: unknown voice</text>
+          <text x="780" y="106">flag: "please repeat"</text>
+        </g>
+      </svg>
+    </div>
+
+    <p class="proj-desc">
+      A self-contained test harness for the speech front-end of a voice-controlled
+      robot. It validates the full chain from microphone to a clean, trusted
+      transcript — and uses two independent gates to decide whether a spoken
+      command may reach downstream NLP or robot actions: a speaker-verification
+      gate (is this the enrolled user?) and a transcript-confidence gate (is the
+      ASR output reliable?). Built to A/B pipeline logic such as thresholds and
+      denoising on/off, entirely on CPU.
+    </p>
+
+    <ul class="proj-bullets">
+      <li>Energy-based voice-activity detection for hands-free start/stop recording</li>
+      <li>DeepFilterNet denoising stage that can be toggled for A/B comparison</li>
+      <li>Speaker enrollment and verification with a pretrained ECAPA-TDNN embedding model (SpeechBrain) and cosine similarity against a local voiceprint</li>
+      <li>Whisper ASR with an average log-probability confidence threshold — low-confidence commands trigger a "please repeat" instead of an action</li>
+      <li>Privacy by design: no recordings, voiceprints, or model weights are stored in the repository</li>
+    </ul>
+
+    <div class="tech-row">
+      <span class="tech-chip">Python</span>
+      <span class="tech-chip">Whisper</span>
+      <span class="tech-chip">SpeechBrain</span>
+      <span class="tech-chip">ECAPA-TDNN</span>
+      <span class="tech-chip">DeepFilterNet</span>
+      <span class="tech-chip">PyTorch (CPU)</span>
+      <span class="tech-chip">sounddevice</span>
+      <span class="tech-chip">VAD</span>
+    </div>
+
+    <div class="proj-links">
+      <a href="https://github.com/arjunmohandas123/NLP-TEST-PIPELINE" target="_blank" rel="noopener noreferrer" class="repo-link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+    </div>
+
+  </div>
+
+  <!-- PROJECT 02: RECURSIVE STATE ESTIMATION FILTERS (GitHub) -->
+
+  <div class="card proj-card proj-accent-green">
+
+    <div class="proj-header">
+      <div class="proj-num">02</div>
+      <div class="proj-head-text">
+        <div class="proj-title">
+          Recursive State Estimation of a Robot from Total-Station Observations
+        </div>
+        <div class="proj-sub">
+          MSc Course Project · SoSe 2026 · Geodätisches Institut, Leibniz Universität Hannover
+        </div>
+        <div class="proj-badges">
+          <span class="badge badge-green">Sensor Fusion</span>
+          <span class="badge badge-gray">6 filters from scratch in NumPy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-divider"></div>
+
+    <div class="proj-media">
+      <figure>
+        <img src="assets/img/state-estimation-pf-trajectory.png" alt="2D trajectory estimated by the particle filter overlaid on the laser-tracker ground truth" loading="lazy"/>
+        <figcaption>Particle filter estimate vs. ground-truth lap</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/img/state-estimation-ukf-rmse.png" alt="Cumulative position RMSE of the unscented Kalman filter over time" loading="lazy"/>
+        <figcaption>UKF cumulative position RMSE</figcaption>
+      </figure>
+    </div>
+
+    <p class="proj-desc">
+      Implemented and compared six recursive Bayesian filters that estimate the
+      3D position and velocity of a robot driving laps on a race track, using
+      noisy total-station observations (horizontal angle, vertical angle, slope
+      distance at Δt ≈ 10 ms) and a laser-tracker ground truth for evaluation.
+      Every filter follows the lecture notation and is implemented from scratch
+      in NumPy in fully documented Jupyter notebooks.
+    </p>
+
+    <ul class="proj-bullets">
+      <li>Linear Kalman filter with polar→Cartesian conversion and Jacobian-based covariance propagation</li>
+      <li>Extended and Iterated EKF in three variants: unconstrained, projection-constrained (track arcs fitted by geometric least squares), and perfect-measurement constrained</li>
+      <li>Unscented Kalman filter (sigma points), Ensemble Kalman filter (ensemble-size study), and SIR Particle filter with residual resampling</li>
+      <li>Evaluation by component-wise deviation, cumulative position/velocity RMSE, improvement over raw measurements, and computation time</li>
+      <li>Team project (group of 3) with a side-by-side comparison notebook and exported figure set</li>
+    </ul>
+
+    <div class="tech-row">
+      <span class="tech-chip">Python</span>
+      <span class="tech-chip">NumPy</span>
+      <span class="tech-chip">Jupyter</span>
+      <span class="tech-chip">Kalman Filter</span>
+      <span class="tech-chip">EKF / IEKF</span>
+      <span class="tech-chip">UKF</span>
+      <span class="tech-chip">EnKF</span>
+      <span class="tech-chip">Particle Filter</span>
+      <span class="tech-chip">Matplotlib</span>
+    </div>
+
+    <div class="proj-links">
+      <a href="https://github.com/arjunmohandas123/recursive-state-estimation-filters" target="_blank" rel="noopener noreferrer" class="repo-link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+    </div>
+
+  </div>
+
+  <!-- PROJECT 03: ROS 2 JAZZY WORKSPACE (GitHub) -->
+
+  <div class="card proj-card proj-accent-gold">
+
+    <div class="proj-header">
+      <div class="proj-num">03</div>
+      <div class="proj-head-text">
+        <div class="proj-title">
+          ROS 2 Jazzy Workspace — myCobot Arm &amp; Yahboom ROSMASTER Simulation
+        </div>
+        <div class="proj-sub">
+          Self-Directed Learning Project · 2026 · Ubuntu 24.04 · Gazebo
+        </div>
+        <div class="proj-badges">
+          <span class="badge badge-gold">ROS 2</span>
+          <span class="badge badge-gray">C++17 &amp; Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-divider"></div>
+
+    <p class="proj-desc">
+      A hands-on ROS 2 Jazzy workspace that starts with minimal publisher and
+      subscriber nodes and builds up to simulating a 6-DoF robot arm (myCobot 280)
+      and a mecanum-wheeled mobile robot (Yahboom ROSMASTER X3) in Gazebo —
+      including URDF descriptions, MoveIt 2 configuration, a custom mecanum drive
+      controller, custom messages, and automated system tests.
+    </p>
+
+    <ul class="proj-bullets">
+      <li>ROS 2 fundamentals: nodes, topics, publishers and subscribers in both C++ and Python</li>
+      <li>myCobot 280: URDF/xacro description, Gazebo world, MoveIt 2 motion-planning config, and an arm/gripper test node</li>
+      <li>Yahboom ROSMASTER X3: mecanum drive controller, Gazebo simulation, and system tests (square-path drive, timed-rotation action)</li>
+      <li>Colcon-based build with rosdep dependency management and a documented step-by-step tutorial README</li>
+    </ul>
+
+    <div class="tech-row">
+      <span class="tech-chip">ROS 2 Jazzy</span>
+      <span class="tech-chip">Gazebo (gz sim)</span>
+      <span class="tech-chip">MoveIt 2</span>
+      <span class="tech-chip">URDF / xacro</span>
+      <span class="tech-chip">C++17</span>
+      <span class="tech-chip">Python 3</span>
+      <span class="tech-chip">colcon</span>
+      <span class="tech-chip">Ubuntu 24.04</span>
+    </div>
+
+    <div class="proj-links">
+      <a href="https://github.com/arjunmohandas123/jazzy_ros2_fundamentals" target="_blank" rel="noopener noreferrer" class="repo-link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+    </div>
+
+  </div>
+
+  <!-- PROJECT 04: AUTONOMOUS VACUUM ROBOT -->
 
   <div class="card proj-card proj-accent-blue">
 
     <div class="proj-header">
 
-      <div class="proj-num">01</div>
+      <div class="proj-num">04</div>
 
       <div class="proj-head-text">
 
@@ -327,24 +591,27 @@
       <span class="tech-chip">Gazebo</span>
     </div>
 
+    <div class="proj-links">
     <a
-      href="https://doi.org/10.1109/ICKECS61492.2024.10616915"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="pub-link"
-    >
-      📄 IEEE Publication — DOI: 10.1109/ICKECS61492.2024.10616915
-    </a>
+        href="https://doi.org/10.1109/ICKECS61492.2024.10616915"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pub-link"
+      >
+        📄 IEEE Publication — DOI: 10.1109/ICKECS61492.2024.10616915
+      </a>
+      <a href="https://github.com/arjunmohandas123/Robot-Vaccum-Cleaner-" target="_blank" rel="noopener noreferrer" class="repo-link"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> View on GitHub</a>
+    </div>
 
   </div>
 
-  <!-- PROJECT 02: MEDICAL HUMANOID ROBOT -->
+  <!-- PROJECT 05: MEDICAL HUMANOID ROBOT -->
 
   <div class="card proj-card proj-accent-green">
 
     <div class="proj-header">
 
-      <div class="proj-num">02</div>
+      <div class="proj-num">05</div>
 
       <div class="proj-head-text">
 
@@ -424,13 +691,13 @@
 
   </div>
 
-  <!-- PROJECT 03: COLLABORATIVE ROBOT -->
+  <!-- PROJECT 06: COLLABORATIVE ROBOT -->
 
   <div class="card proj-card proj-accent-gold">
 
     <div class="proj-header">
 
-      <div class="proj-num">03</div>
+      <div class="proj-num">06</div>
 
       <div class="proj-head-text">
 
@@ -529,6 +796,8 @@
     >
       LinkedIn
     </a>
+
+    <a href="https://github.com/arjunmohandas123" target="_blank" rel="noopener">GitHub</a>
 
     <a href="mailto:arjunmohandas18@gmail.com">
       Email
