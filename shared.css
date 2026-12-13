@@ -285,3 +285,106 @@ footer {
 @media(max-width:480px){
   .btn{padding:11px 20px;font-size:13px}
 }
+
+
+/* ═══════════════════════════════════════════════════
+   EFFECTS  (scroll reveals, hover motion, hero network)
+   Everything is gated on the `.js` class on <html> and
+   switched off for people who prefer reduced motion.
+   ═══════════════════════════════════════════════════ */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+
+@keyframes revealUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pageIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes dotPop{0%{transform:scale(0)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* page enter / leave */
+.js body{animation:pageIn .55s ease backwards}
+body.leaving{opacity:0;transition:opacity .2s ease}
+
+/* scroll progress bar + nav shadow */
+.scroll-progress{
+  position:fixed;top:0;left:0;width:100%;height:3px;z-index:300;
+  background:linear-gradient(90deg,var(--blue),#7c9cff);
+  transform-origin:0 50%;transform:scaleX(0);pointer-events:none;
+}
+nav{transition:box-shadow .3s ease}
+nav.scrolled{box-shadow:0 6px 28px rgba(35,83,232,.09)}
+
+/* soft glow that trails the cursor (desktop only) */
+.cursor-glow{
+  position:fixed;top:0;left:0;width:420px;height:420px;z-index:1;
+  border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(35,83,232,.07) 0%,transparent 65%);
+  transition:opacity .4s ease;will-change:transform;
+}
+
+/* scroll reveal (JS adds .reveal, then .in when visible) */
+.js .reveal{opacity:0}
+.js .reveal.in{opacity:1;animation:revealUp .85s var(--ease) backwards;animation-delay:var(--d,0s)}
+
+/* entrance for hero + page headers */
+.js :is(.hero-left,.hero-right,.page-band-inner)>*{
+  animation:revealUp .95s var(--ease) backwards;
+  animation-delay:calc(.11s*var(--i,0) + .12s);
+}
+.hero-left>:nth-child(1),.page-band-inner>:nth-child(1){--i:0}
+.hero-left>:nth-child(2),.page-band-inner>:nth-child(2){--i:1}
+.hero-left>:nth-child(3),.page-band-inner>:nth-child(3){--i:2}
+.hero-left>:nth-child(4),.page-band-inner>:nth-child(4){--i:3}
+.hero-left>:nth-child(5),.page-band-inner>:nth-child(5){--i:4}
+.hero-left>:nth-child(6),.page-band-inner>:nth-child(6){--i:5}
+.hero-right>:nth-child(1){--i:3}
+.hero-right>:nth-child(2){--i:5}
+
+/* gradient shimmer on the role line under the name */
+.js .hero-left>.hero-name-sub{
+  background:linear-gradient(90deg,var(--blue) 0%,#6f93ff 25%,var(--blue) 50%,#6f93ff 75%,var(--blue) 100%);
+  background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:revealUp .95s var(--ease) backwards,shimmer 7s linear infinite;
+  animation-delay:calc(.11s*var(--i,0) + .12s),0s;
+}
+
+/* hero particle network */
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* cards: cursor spotlight */
+.card{position:relative}
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(35,83,232,.08),transparent 62%);
+}
+.card:hover::after{opacity:1}
+.card-flat::after{display:none}
+
+/* buttons: shine sweep */
+.btn-blue{position:relative;overflow:hidden}
+.btn-blue::after{
+  content:'';position:absolute;top:0;left:-130%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:skewX(-20deg);transition:left .7s ease;pointer-events:none;
+}
+.btn-blue:hover::after{left:150%}
+
+/* timeline: line draws in, dots pop */
+.js .timeline::before{transform-origin:top;transform:scaleY(0);transition:transform 1.5s var(--ease)}
+.js .timeline.in::before{transform:scaleY(1)}
+.tl-item.in .tl-dot{animation:dotPop .6s var(--ease) backwards;animation-delay:calc(var(--d,0s) + .2s)}
+
+/* progress bars + counters */
+.lang-bar-fill{transition:width 1.3s var(--ease)}
+.bar-fill{transition:width 1.3s var(--ease)}
+.meta-num,.stat-num{font-variant-numeric:tabular-nums}
+
+@media(prefers-reduced-motion:reduce){
+  .js body,.js .reveal.in,.js :is(.hero-left,.hero-right,.page-band-inner)>*,.tl-item.in .tl-dot{animation:none !important}
+  .js .reveal{opacity:1 !important}
+  .js .hero-left>.hero-name-sub{animation:none !important}
+  .js .timeline::before{transform:none !important;transition:none !important}
+  .cursor-glow,.hero-canvas,.scroll-progress{display:none !important}
+}
+@media(max-width:768px){.cursor-glow{display:none}}
